@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" href="data:,"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mohaneesh K – QA Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #000000;
+    --bg2: #0a0a0a;
+    --bg3: #111111;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --accent: #d4af37;
+    --accent2: #f5d76e;
+    --accent3: #b8962e;
+    --text: #f5f5f5;
+    --muted: #a3a3a3;
+    --heading: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Times New Roman", Times, serif;
+    overflow-x: hidden;
+    cursor: none;
+    font-size: 18px;
+  }
+
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.35;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: "Times New Roman", Times, serif;
+    font-weight: 800; font-size: 1.15rem;
+    color: var(--heading); letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.9rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(212,175,55,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute; top: 20%; left: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute; top: 30%; right: -5%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(212,175,55,0.08);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 2rem; width: fit-content;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+
+  .hero h1 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 800; line-height: 0.95;
+    color: var(--heading); letter-spacing: -0.03em;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 .name-accent { color: var(--accent); }
+  .hero h1 .line2 {
+    display: block;
+    color: var(--accent);
+    font-size: 0.6em;
+  }
+  .hero-sub {
+    margin-top: 1.8rem; font-size: 1.05rem;
+    color: var(--muted); max-width: 500px; line-height: 1.8;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 2.5rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent); color: #000000;
+    padding: 0.75rem 1.8rem; border-radius: 4px;
+    text-decoration: none;
+    font-family: "Times New Roman", Times, serif; font-weight: 700;
+    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,175,55,0.4); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border); color: var(--text);
+    padding: 0.75rem 1.8rem; border-radius: 4px;
+    text-decoration: none;
+    font-family: "Times New Roman", Times, serif; font-weight: 600;
+    font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-num {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 2rem; font-weight: 800; color: var(--heading);
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.85rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  section {
+    padding: 7rem 4rem;
+    position: relative; z-index: 1;
+  }
+  .section-label {
+    font-size: 1rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800; color: var(--heading); line-height: 1.1; margin-bottom: 1rem;
+  }
+  .section-line {
+    width: 48px; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    margin-bottom: 3rem;
+  }
+
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start; max-width: 1100px;
+  }
+  .about-text p {
+    font-size: 1rem; line-height: 2;
+    color: var(--muted); margin-bottom: 1.2rem;
+  }
+  .about-text p strong { color: var(--text); }
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.5rem;
+    margin-bottom: 1rem; position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .edu-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+  .edu-card:hover { border-color: rgba(212,175,55,0.4); }
+  .edu-degree {
+    font-family: "Times New Roman", Times, serif;
+    font-weight: 700; font-size: 1.2rem;
+    color: var(--heading); margin-bottom: 0.3rem;
+  }
+  .edu-school { font-size: 0.95rem; color: var(--accent); margin-bottom: 0.2rem; }
+  .edu-year { font-size: 0.9rem; color: var(--muted); }
+
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; max-width: 1100px;
+  }
+  .skill-category {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.8rem;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .skill-category:hover { transform: translateY(-4px); border-color: rgba(212,175,55,0.4); }
+  .skill-cat-title {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .skill-cat-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skill-pill {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 4px; padding: 0.35rem 0.8rem;
+    font-size: 0.9rem; color: var(--text); letter-spacing: 0.05em;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .skill-pill:hover {
+    background: rgba(212,175,55,0.1);
+    border-color: rgba(212,175,55,0.5);
+    color: var(--accent);
+  }
+
+  #projects { background: var(--bg2); }
+  .projects-grid { max-width: 1100px; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(212,175,55,0.4); }
+  .project-header {
+    background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.05));
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .project-header::after {
+    content: '{ }'; position: absolute; right: 1.5rem; top: 1rem;
+    font-size: 3rem; font-weight: 800;
+    color: rgba(212,175,55,0.10);
+    font-family: 'Syne', sans-serif;
+  }
+  .project-num { font-size: 0.68rem; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 0.5rem; text-transform: uppercase; }
+  .project-name {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.8rem; font-weight: 800; color: var(--heading); margin-bottom: 0.3rem;
+  }
+  .project-subtitle { font-size: 1rem; color: var(--muted); }
+  .project-body { padding: 2rem; }
+  .project-desc { font-size: 0.95rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.5rem; }
+  .project-role-title { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent3); margin-bottom: 0.8rem; }
+  .project-roles { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.8rem; }
+  .project-roles li { font-size: 0.9rem; color: var(--text); padding-left: 1.2rem; position: relative; }
+  .project-roles li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .project-tag {
+    background: rgba(212,175,55,0.08);
+    border: 1px solid rgba(212,175,55,0.3);
+    color: var(--accent); padding: 0.3rem 0.7rem;
+    border-radius: 3px; font-size: 0.68rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  #contact { background: var(--bg); }
+  .contact-wrap { max-width: 700px; }
+  .contact-intro { font-size: 1rem; color: var(--muted); line-height: 1.9; margin-bottom: 3rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1.2rem;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.2rem 1.5rem;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-item:hover { border-color: rgba(212,175,55,0.4); transform: translateX(6px); }
+  .contact-icon {
+    width: 42px; height: 42px;
+    background: rgba(212,175,55,0.08);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-label { font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+  .contact-value { font-family: "Times New Roman", Times, serif; font-size: 1.1rem; font-weight: 600; color: var(--text); transition: color 0.2s; }
+  .contact-item:hover .contact-value { color: var(--accent); }
+  .contact-arrow { margin-left: auto; color: var(--muted); transition: color 0.2s, transform 0.2s; }
+  .contact-item:hover .contact-arrow { color: var(--accent); transform: translateX(4px); }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.9rem 1rem;
+    color: var(--text);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1rem;
+    border-radius: 6px;
+    outline: none;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .contact-form button {
+    width: fit-content;
+  }
+
+  footer {
+    text-align: center; padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em;
+  }
+  footer span { color: var(--accent); }
+
+  .scroll-progress {
+    position: fixed; top: 0; left: 0;
+    height: 2px; background: var(--accent);
+    z-index: 200; transition: width 0.1s;
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section, .hero { padding: 5rem 1.5rem 3rem; }
+    .hero h1 { font-size: 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    footer { padding: 2rem 1.5rem; }
+  }
+
+  body {
+    color: var(--text);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav>
+  <div class="nav-logo">PORTFOLIO<span></span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-tag">Available for Opportunities</div>
+
+  <h1>
+    Mohaneesh<span class="name-accent"></span>
+    <span class="line2">QA Engineer</span>
+  </h1>
+
+  <p class="hero-sub">
+    Software Tester & QA Intern passionate about building reliable, bug-free products through meticulous testing, automation, and quality assurance.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View Projects ↓</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">1<span>+</span></span>
+      <span class="stat-label">Project</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">6<span>+</span></span>
+      <span class="stat-label">Tools Known</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2<span>°</span></span>
+      <span class="stat-label">Degrees</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <p class="section-label">01 / About</p>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="section-line"></div>
+
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Hi! I'm <strong>Mohaneesh K</strong>, a fresher QA Engineer currently pursuing my <strong>MCA at Easwari Engineering College</strong> and doing an internship in software testing.</p>
+      <p>I have a solid foundation in <strong>manual testing, automation with Selenium, and API testing with Postman</strong>. I love finding bugs before users do — and making sure software just works.</p>
+      <p>I'm driven by curiosity, attention to detail, and a desire to keep learning. I believe quality isn't an afterthought — it's the foundation of great software.</p>
+    </div>
+    <div class="about-education">
+      <p class="section-label" style="margin-bottom:1.2rem;">Education</p>
+      <div class="edu-card">
+        <div class="edu-degree">Master of Computer Applications (MCA)</div>
+        <div class="edu-school">Easwari Engineering College</div>
+        <div class="edu-year">2024 – 2026 &nbsp;•&nbsp; Pursuing</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">B.Sc Computer Science</div>
+        <div class="edu-school">SRM Institute of Science and Technology</div>
+        <div class="edu-year">2021 – 2024 &nbsp;•&nbsp; Completed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <p class="section-label">02 / Skills</p>
+  <h2 class="section-title">What I Work With</h2>
+  <div class="section-line"></div>
+
+  <div class="skills-grid reveal">
+    <div class="skill-category">
+      <div class="skill-cat-title">Testing</div>
+      <div class="skill-list">
+        <span class="skill-pill">Manual Testing</span>
+        <span class="skill-pill">Functional Testing</span>
+        <span class="skill-pill">UI Testing</span>
+        <span class="skill-pill">Regression Testing</span>
+        <span class="skill-pill">API Testing</span>
+        <span class="skill-pill">Database Testing</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Automation & Tools</div>
+      <div class="skill-list">
+        <span class="skill-pill">Selenium</span>
+        <span class="skill-pill">TestNG</span>
+        <span class="skill-pill">Postman</span>
+        <span class="skill-pill">JIRA</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Languages & DB</div>
+      <div class="skill-list">
+        <span class="skill-pill">Java</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">MySQL</span>
+        <span class="skill-pill">HTML</span>
+        <span class="skill-pill">CSS</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Soft Skills</div>
+      <div class="skill-list">
+        <span class="skill-pill">Attention to Detail</span>
+        <span class="skill-pill">Bug Reporting</span>
+        <span class="skill-pill">Test Planning</span>
+        <span class="skill-pill">Team Collaboration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="section-label">03 / Projects</p>
+  <h2 class="section-title">What I've Tested</h2>
+  <div class="section-line"></div>
+
+  <div class="projects-grid reveal">
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-num">Project 01</div>
+        <div class="project-name">WELLFIT</div>
+        <div class="project-subtitle">Health & Fitness Management System</div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">
+          A web-based fitness platform helping users track workouts, manage health data, and access personalized fitness plans via an interactive dashboard. I served as the <strong style="color:var(--text)">QA Engineer</strong>, ensuring the platform was reliable, bug-free, and production-ready.
+        </p>
+        <p class="project-role-title">Key Contributions</p>
+        <ul class="project-roles">
+          <li>Designed and executed test scenarios and test cases</li>
+          <li>Performed functional, UI, and API testing end-to-end</li>
+          <li>Identified and reported bugs using JIRA for tracking</li>
+          <li>Validated backend APIs with Postman</li>
+          <li>Tested database queries and integrity using MySQL</li>
+          <li>Built automation scripts with Selenium WebDriver</li>
+          <li>Verified bug fixes and performed regression testing</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">Manual Testing</span>
+          <span class="project-tag">Selenium</span>
+          <span class="project-tag">Postman</span>
+          <span class="project-tag">JIRA</span>
+          <span class="project-tag">MySQL</span>
+          <span class="project-tag">FastAPI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-label">04 / Contact</p>
+  <h2 class="section-title">Let's Connect</h2>
+  <div class="section-line"></div>
+
+  <div class="contact-wrap reveal">
+    <p class="contact-intro">
+      I'm actively looking for internship and fresher QA opportunities. If you're hiring or just want to talk testing, feel free to reach out — I'd love to connect!
+    </p>
+    <form class="contact-form" id="contactForm">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  Designed & Built with ♥ &nbsp;•&nbsp; <span>Mohaneesh K</span> &nbsp;•&nbsp; QA Engineer &nbsp;•&nbsp; 2025
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2)';
+      ring.style.transform = 'scale(1.5)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+    });
+  });
+
+  const progress = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    progress.style.width = pct + '%';
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const formData = {
+    name: this.name.value,
+    email: this.email.value,
+    message: this.message.value
+  };
+
+  try {
+    const res = await fetch("http://localhost:3000/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      credentials: "omit",
+      body: JSON.stringify(formData)
+    });
+
+    if (res.ok) {
+      const msg = document.createElement("p");
+      msg.textContent = "Message sent successfully!";
+      msg.style.color = "gold";
+      msg.style.marginTop = "10px";
+      this.appendChild(msg);
+      this.reset();
+    } else {
+      alert("Failed to send message.");
+    }
+  } catch (err) {
+    console.error("Fetch error:", err);
+    alert("Server error. Check console and ensure backend + CORS are configured.");
+  }
+});
+</script>
+</body>
+</html>
