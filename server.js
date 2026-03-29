@@ -4,7 +4,7 @@ const path = require("path");
 const { Resend } = require("resend");
 
 const app = express();
-const resend = new Resend("re_Do1SnqYh_Hz6iJ3KLZPUQmVwxQ1qAar7e");
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 app.use(cors({ origin: "*" }));
 app.use(express.json());
